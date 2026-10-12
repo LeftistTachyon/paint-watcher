@@ -44,7 +44,7 @@ export async function getChatroomMsgs(chatroom: string) {
     },
   );
 
-  return (await resp.json()) as ChatMessage[];
+  return (await resp.json()).shouts as ChatMessage[];
 }
 
 /**
