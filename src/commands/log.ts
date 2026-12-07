@@ -75,6 +75,10 @@ export const allChatrooms = [
     name: "Debug",
     value: "Debug",
   },
+  {
+    name: "Trivia",
+    value: "Trivia",
+  },
 ];
 
 export const threadChoices = [
