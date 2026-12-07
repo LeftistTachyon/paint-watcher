@@ -171,6 +171,8 @@ function convertChatColor(chatColor: string) {
 export function generateShoutboxEmbed(shout: Shout) {
   const parsed = parseMsgString(shout.text);
 
+  console.log(shout.date, new Date(shout.date));
+
   let firstEmbed = new EmbedBuilder()
     .setAuthor({
       name: shout.name,
