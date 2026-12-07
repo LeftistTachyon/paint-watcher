@@ -72,7 +72,10 @@ export async function getGroupShouts(groupID: number) {
   return output.reverse().map(
     (shout) =>
       Object.assign(shout, {
-        date: DateTime.fromFormat(shout.date, "dd MMM yyyy hh:mma").toMillis(),
+        date: DateTime.fromFormat(
+          shout.date + "+0",
+          "dd MMM yyyy hh:mmaZ",
+        ).toMillis(),
       }) as Shout,
   );
 }
