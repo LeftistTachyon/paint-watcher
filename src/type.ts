@@ -15,10 +15,10 @@ import type {
 export type DiscordCommand = {
   data: SlashCommandBuilder | SlashCommandSubcommandsOnlyBuilder;
   execute: (
-    interaction: ChatInputCommandInteraction<CacheType>
+    interaction: ChatInputCommandInteraction<CacheType>,
   ) => Promise<void>;
   autocomplete?: (
-    interaction: AutocompleteInteraction<CacheType>
+    interaction: AutocompleteInteraction<CacheType>,
   ) => Promise<void>;
 };
 
@@ -45,7 +45,7 @@ export type Shout = {
   name: string;
   member: number;
   avatar: string;
-  date: number;
+  date: string;
   text: string;
 };
 

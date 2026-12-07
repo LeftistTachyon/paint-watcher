@@ -178,7 +178,7 @@ export function generateShoutboxEmbed(shout: Shout) {
       iconURL: `https://3dspaint.com${shout.avatar}`,
     })
     .setDescription(parsed.text || "`<no messsage body>`")
-    .setTimestamp(shout.date);
+    .setTimestamp(new Date(shout.date));
 
   if (parsed.images.length >= 1) {
     firstEmbed = firstEmbed
