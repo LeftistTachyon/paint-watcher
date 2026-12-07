@@ -31,6 +31,7 @@
   "homepage": "https://github.com/LeftistTachyon/paint-watcher#readme",
   "devDependencies": {
     "@types/he": "^1.2.3",
+    "@types/luxon": "^3.7.6",
     "@types/node": "^22.20.1",
     "node-console-progress-bar-tqdm": "^1.0.4",
     "ts-node": "^10.9.2",
@@ -43,6 +44,7 @@
     "he": "^1.2.0",
     "html5parser": "^2.0.2",
     "http-cookie-agent": "^8.0.0",
+    "luxon": "^3.7.2",
     "node-cron": "^4.2.1",
     "tough-cookie": "^6.0.2",
     "undici": "^8.10.0"

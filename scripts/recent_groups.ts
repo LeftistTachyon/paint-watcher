@@ -41,11 +41,10 @@ const arrayRange = (start: number, stop: number, step: number) =>
     const test = await getGroupShouts(groupID);
     if (!test.length) continue;
 
-    const lastDate = +new Date(test[test.length - 1].date),
+    const lastDate = test[test.length - 1].date,
       avgDate =
-        test
-          .map((shout) => +new Date(shout.date))
-          .reduce((prev, curr) => prev + curr) / test.length;
+        test.map((shout) => shout.date).reduce((prev, curr) => prev + curr) /
+        test.length;
     // console.log(new Date(last.date).toLocaleString());
 
     groupList.push({

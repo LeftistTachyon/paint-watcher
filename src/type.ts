@@ -45,7 +45,7 @@ export type Shout = {
   name: string;
   member: number;
   avatar: string;
-  date: string;
+  date: number;
   text: string;
 };
 

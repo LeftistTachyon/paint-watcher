@@ -2,6 +2,7 @@ import { EmbedBuilder } from "discord.js";
 import { decode } from "he";
 import { parse, SyntaxKind, walk } from "html5parser";
 import type { ChatMessage, Shout } from "./type";
+import { DateTime } from "luxon";
 
 let headers: Headers | undefined;
 
@@ -67,8 +68,13 @@ export async function getGroupShouts(groupID: number) {
   // if the group no longer exists, do not attempt to convert the shouts
   if (resp.redirected) return [];
 
-  const output = (await resp.json()).shouts as Shout[];
-  return output.reverse();
+  const output = (await resp.json()).shouts as (Shout & { date: string })[];
+  return output.reverse().map(
+    (shout) =>
+      Object.assign(shout, {
+        date: DateTime.fromFormat(shout.date, "dd MMM yyyy hh:mma").toMillis(),
+      }) as Shout,
+  );
 }
 
 /**
@@ -171,7 +177,9 @@ function convertChatColor(chatColor: string) {
 export function generateShoutboxEmbed(shout: Shout) {
   const parsed = parseMsgString(shout.text);
 
-  console.log(shout.date, new Date(shout.date));
+  // 07 Dec 2026 04:07PM
+  // const parsedTime = DateTime.fromFormat(shout.date, "dd MMM yyyy hh:mma");
+  // console.log(shout.date, parsedTime);
 
   let firstEmbed = new EmbedBuilder()
     .setAuthor({
@@ -180,7 +188,7 @@ export function generateShoutboxEmbed(shout: Shout) {
       iconURL: `https://3dspaint.com${shout.avatar}`,
     })
     .setDescription(parsed.text || "`<no messsage body>`")
-    .setTimestamp(new Date(shout.date));
+    .setTimestamp(shout.date);
 
   if (parsed.images.length >= 1) {
     firstEmbed = firstEmbed
